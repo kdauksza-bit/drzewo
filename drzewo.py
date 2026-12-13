@@ -22,7 +22,9 @@ def parsowanie(drzewo: string(drzewo.nwk)): #drzewo w pliku
     return drzewo, liscie
 
 def zapisz(drzewo, plik):
+    og=sys.stdout
     with open(pkik, "w") as f:
         sys.stdout=f
         Phylo.draw_ascii(drzewo)
+        sys.stdout=og
     return
