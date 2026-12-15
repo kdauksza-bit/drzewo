@@ -1,30 +1,34 @@
-#((A,B),(C,D));
 from Bio.Phylo.BaseTree import Tree, Clade
 
 def parsowanie_wlasne(drzewo: str):
     #czy dodawac raise error jakby byl zly format
     tekst=drzewo[:-1]
-    indeks=0 #ZMIEN
     dlugosc = len(tekst)
-    def parsowanie_poddrzewa():
+    def parsowanie_poddrzewa(indeks):
         if tekst[indeks]=="(":
             indeks +=1
             potomkowie =[]
             while True:
-                potomkowie.append(parsowanie_poddrzewa()) #szuka litery
+                potomek, indeks = parsowanie_poddrzewa(indeks)
+                potomkowie.append(potomek) #szuka litery
                 if indeks < dlugosc and tekst[indeks] == ",":
                     indeks += 1
                 elif indeks < dlugosc and tekst[indeks] == ")":
                     indeks += 1
                     break
-            return Clade(clades=potomkowie)
+            return Clade(clades=potomkowie), indeks
         
         #lisc
         start=indeks
         while indeks < dlugosc and tekst[indeks] not in ",()":
             indeks += 1
-        nazwaLisc = tekst[start:indeks] #.strip jkaby mozna bylo wpisywac A, B
-        return Clade(name=nazwaLisc)
+        nazwaLisc = tekst[start:indeks] #.strip jakaby mozna bylo wpisywac A, B
+        return Clade(name=nazwaLisc), indeks
 
-    korzen=parsowanie_poddrzewa()
+    korzen, indeks=parsowanie_poddrzewa(0)
     return Tree(root=korzen)
+
+#TEST:
+#wynik= parsowanie_wlasne("((a,c),b);")
+#print(wynik.get_terminals())
+#[Clade(name='a'), Clade(name='c'), Clade(name='b')]
