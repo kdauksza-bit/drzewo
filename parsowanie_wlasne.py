@@ -1,4 +1,5 @@
 from Bio.Phylo.BaseTree import Tree, Clade
+from Bio import Phylo
 
 def parsowanie_wlasne(drzewo: str):
     #czy dodawac raise error jakby byl zly format
@@ -27,6 +28,12 @@ def parsowanie_wlasne(drzewo: str):
 
     korzen, indeks=parsowanie_poddrzewa(0)
     return Tree(root=korzen)
+
+def parsowanie(drzewo: string): 
+    #2b)- gotowa implementacja 
+    drzewo=Phylo.read(drzewo, "newick") #read bo 1 drzewo #type(drzewo): <class 'Bio.Phylo.Newick.Tree'>
+    liscie=drzewo.get_terminals() #list
+    return drzewo, liscie
 
 #TEST:
 #wynik= parsowanie_wlasne("((a,c),b);")

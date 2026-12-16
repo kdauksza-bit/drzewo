@@ -2,25 +2,15 @@ import argparse
 import os 
 from visual import zapis
 from parsowanie_wlasne import parsowanie_wlasne
+from parsowanie_wlasne import parsowanie
 
-#rowniez tymczasowo
-from Bio import Phylo
 
-#*****#
-#tymczasowo tutaj:
-def parsowanie(drzewo: string): 
-    #2b)- gotowa implementacja 
-    drzewo=Phylo.read(drzewo, "newick") #read bo 1 drzewo #type(drzewo): <class 'Bio.Phylo.Newick.Tree'>
-    liscie=drzewo.get_terminals() #list
-    return drzewo, liscie
-#*****#
 def zamiana(drzewo, obecne, nowe):
     for lisc in drzewo.get_terminals():
         if lisc.name == obecne:
             lisc.name=nowe
 
-
-def main():
+def parser():
     parser=parser=argparse.ArgumentParser()
     zrodlo = parser.add_mutually_exclusive_group(required=True) #uzytkownik moze wybrac tylko jedna z opcji
     zrodlo.add_argument("-t", "--text", type=str, help="Drzewo pobierane z stdin");
@@ -30,8 +20,14 @@ def main():
     group_zmiana.add_argument("-n", "--nowa_etykieta", type=str, help="Nowa etykieta") 
     parser.add_argument("--output", type=str, default=None, help="Plik, do którego zostanie zapisana wizualizacja drzewa")
     parser.add_argument("--bio", action="store_const", const=True, help="Działanie pogramu z wykorzystaniem modułu Biopython") #jesli None- własna implementacja
-    
     args=parser.parse_args()
+    return args
+
+
+def main():
+  
+    args=parser()
+
     if args.file:
         if os.path.isfile(args.file):
             drzewo=args.file
