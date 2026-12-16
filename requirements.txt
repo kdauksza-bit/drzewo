@@ -1,3 +1,4 @@
 biopython==1.88
 networkx==3.7
 matplotlib==3.11.2
+pytest==9.2.0
