@@ -50,14 +50,14 @@ def main():
     if args.obecna_etykieta:
         if not args.nowa_etykieta:
             raise Exception("Nie podano nowej nazwy etykiety")
-        else: 
+        elif args.obecna_etykieta not in [lisc.name for lisc in drzewo.get_terminals()]:
+            raise Exception("Podanej etykiety brak w drzewie")
+        else:
             zamiana(drzewo, args.obecna_etykieta, args.nowa_etykieta)
             
     elif args.nowa_etykieta:
         if not args.obecna_etykieta:
             raise Exception("Nie podano nazwy obecnej etykiety")
-    else:
-        pass 
 
     zapis(drzewo, args.output)
 
