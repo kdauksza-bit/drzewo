@@ -17,16 +17,17 @@ def test_parsowanie_wlasne_strip():
     assert nazwy_lisci ==["a", "1", "c"]
 
 #czy to co wychodzi z parsowania wlasnego i z biopythonem to to samo
-def test_parsowanie_wlasne_z_biopythonem():
+def test_parsowanie_wlasne_z_biopythonem(tmp_path):
+    plik=tmp_path / "pliktestowy.txt"
+    with open(plik, "w") as f:
+        f.write("((a,b),cb);")
     drzewo_wlasne=parsowanie_wlasne("((a,b),cb);")
-    drzewo_bio, liscie_bio=parsowanie("((a,b),cb);")
+    drzewo_bio, liscie_bio=parsowanie(str(plik))
     liscie_wlasne=[lisc.name for lisc in drzewo_wlasne.get_terminals()]
-    liscie_bio=[lisc.name for lisc in liscie_bio]
+    liscie_bio=[lisc.name for lisc in drzewo_bio.get_terminals()]
     assert liscie_wlasne == liscie_bio
 
-
-#dodac test z plikiem
-
+#test zamiany flag
 def test_zamiana():
     drzewo=parsowanie_wlasne("((a,b),cb);")
     zamiana(drzewo, "b", "zm")
