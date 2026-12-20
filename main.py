@@ -9,6 +9,8 @@ def zamiana(drzewo, obecne, nowe):
         if lisc.name == obecne:
             lisc.name=nowe
 
+    print(drzewo.format("newick").replace(":0", ""))
+
 def parser():
     parser=argparse.ArgumentParser()
     zrodlo = parser.add_mutually_exclusive_group(required=True) #uzytkownik moze wybrac tylko jedna z opcji
