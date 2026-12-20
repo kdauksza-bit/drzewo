@@ -3,6 +3,8 @@ from Bio import Phylo
 
 def parsowanie_wlasne(drzewo: str):
     #czy dodawac raise error jakby byl zly format
+    if not drzewo.strip() or drzewo.strip()[-1]!=";":
+        raise Exception("zly format drzewa")
     tekst=drzewo.strip()[:-1].strip()
     dlugosc = len(tekst)
 
