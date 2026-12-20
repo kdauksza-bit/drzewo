@@ -1,8 +1,7 @@
 import argparse
 import os 
 from visual import zapis
-from parsowanie_wlasne import parsowanie_wlasne
-from parsowanie_wlasne import parsowanie
+from parsowanie_wlasne import parsowanie_wlasne, parsowanie
 
 
 def zamiana(drzewo, obecne, nowe):
@@ -11,7 +10,7 @@ def zamiana(drzewo, obecne, nowe):
             lisc.name=nowe
 
 def parser():
-    parser=parser=argparse.ArgumentParser()
+    parser=argparse.ArgumentParser()
     zrodlo = parser.add_mutually_exclusive_group(required=True) #uzytkownik moze wybrac tylko jedna z opcji
     zrodlo.add_argument("-t", "--text", type=str, help="Drzewo pobierane z stdin");
     zrodlo.add_argument("-f", "--file", type=str, help="Drzewo wczytywane z pliku zawierającego jedno drzewo")
@@ -32,20 +31,20 @@ def main():
         if os.path.isfile(args.file):
             drzewo=args.file
             if args.bio:
-                drzewo,liscie=parsowanie(drzewo) #parswoanie bio
+                drzewo,liscie=parsowanie(drzewo) #parsowanie bio
             else:
                 with open(drzewo,"r") as f:
-                    drzewo=parsowanie_wlasne(f.read()) #parswoanie wlasne
+                    drzewo=parsowanie_wlasne(f.read()) #parsowanie własne
         else:
-            raise Exception("Podany plik nie istnieje") #nie wiem czy potrzebne, a nawet jeśli to pewnie mało eleganckie
+            raise Exception("Podany plik nie istnieje") 
     else: #if args.text
         drzewo="temp_drzewo.txt"
         with open(drzewo, "w") as f:
             f.write(args.text)
         if args.bio:
-            drzewo,liscie=parsowanie(drzewo) #parswoanie bio
+            drzewo,liscie=parsowanie(drzewo) #parsowanie bio
         else:
-            drzewo=parsowanie_wlasne(args.text) #parswoanie wlasne
+            drzewo=parsowanie_wlasne(args.text) #parsowanie wlasne
 
     if args.obecna_etykieta:
         if not args.nowa_etykieta:

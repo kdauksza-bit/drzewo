@@ -2,10 +2,12 @@ from Bio.Phylo.BaseTree import Tree, Clade
 from Bio import Phylo
 
 def parsowanie_wlasne(drzewo: str):
-    #czy dodawac raise error jakby byl zly format
+    if not drzewo.strip() or drzewo.strip()[-1]!=";":
+        raise Exception("zly format drzewa")
     tekst=drzewo.strip()[:-1].strip()
     dlugosc = len(tekst)
 
+#aby parsowanie działało nawet jak dodamy spacje w formacie Newick
     def pomin_spacje(indeks):
         while indeks < dlugosc and tekst[indeks].isspace():
             indeks += 1
@@ -44,8 +46,3 @@ def parsowanie(drzewo: str):
     drzewo=Phylo.read(drzewo, "newick") #read bo 1 drzewo #type(drzewo): <class 'Bio.Phylo.Newick.Tree'>
     liscie=drzewo.get_terminals() #list
     return drzewo, liscie
-
-#TEST:
-#wynik= parsowanie_wlasne("((a,c),b);")
-#print(wynik.get_terminals())
-#[Clade(name='a'), Clade(name='c'), Clade(name='b')]
